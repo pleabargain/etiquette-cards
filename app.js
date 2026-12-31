@@ -23,6 +23,8 @@ const CATEGORY_COLORS = [
   "#475569", // Toilet protocol
   "#991b1b", // Responding to rude behavior
   "#3730a3", // Texting and online etiquette
+  "#5b21b6", // Self-disclosure
+  "#0b4f6c", // Dealing with difficult people
   "#1f4d3f", // All categories
 ];
 
