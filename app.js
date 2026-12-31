@@ -1,5 +1,5 @@
 // Modern Etiquette — web front end for the Blood WebAssembly module.
-// The wasm module holds all 60 cards, the category data, the catalog JSON
+// The wasm module holds all 120 cards, the category data, the catalog JSON
 // and the selection logic (random pick, next, previous).
 
 const CATEGORY_COLORS = [
@@ -13,6 +13,16 @@ const CATEGORY_COLORS = [
   "#0369a1", // Keeping your voice down
   "#7c2d12", // When to be quiet
   "#be185d", // Reacting to outrageous clothing
+  "#a16207", // Topics to discuss
+  "#4338ca", // Older and younger people
+  "#c026d3", // Giving and receiving compliments
+  "#0e7490", // Interacting with strangers
+  "#7e22ce", // Introductions
+  "#15803d", // Paying the bill
+  "#b91c1c", // Restaurant protocol
+  "#475569", // Toilet protocol
+  "#991b1b", // Responding to rude behavior
+  "#3730a3", // Texting and online etiquette
   "#1f4d3f", // All categories
 ];
 
@@ -37,6 +47,10 @@ const els = {
   generateHint: document.getElementById("generate-hint"),
   footerStats: document.getElementById("footer-stats"),
   toast: document.getElementById("toast"),
+  helpOpen: document.getElementById("help-open"),
+  helpDialog: document.getElementById("help-dialog"),
+  helpClose: document.getElementById("help-close"),
+  helpCategories: document.getElementById("help-categories"),
 };
 
 const state = {
@@ -52,7 +66,7 @@ const state = {
 class EtiquetteError extends Error {}
 
 function wasmCategory() {
-  // Blood uses CATEGORY_COUNT (10) to mean "all categories".
+  // Blood uses CATEGORY_COUNT (20) to mean "all categories".
   return state.category === ALL ? state.catalog.categories.length : state.category;
 }
 
@@ -343,11 +357,31 @@ function readRequestedCard() {
   return Number.isInteger(value) && value >= 0 && value < state.catalog.cards.length ? value : -1;
 }
 
+function openHelp() {
+  if (typeof els.helpDialog.showModal === "function") {
+    els.helpDialog.showModal();
+  } else {
+    els.helpDialog.setAttribute("open", "");
+  }
+  els.helpClose.focus();
+}
+
+function fillHelpCategories() {
+  els.helpCategories.textContent = state.catalog.categories.map((category) => category.name).join(" · ");
+}
+
 function wireEvents() {
   els.generate.addEventListener("click", generateCard);
   els.next.addEventListener("click", () => stepCard(1));
   els.prev.addEventListener("click", () => stepCard(-1));
   els.share.addEventListener("click", shareCard);
+
+  els.helpOpen.addEventListener("click", openHelp);
+  els.helpClose.addEventListener("click", () => els.helpDialog.close());
+  els.helpDialog.addEventListener("click", (event) => {
+    // A click on the dialog itself is on the backdrop, outside the content.
+    if (event.target === els.helpDialog) els.helpDialog.close();
+  });
 
   window.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -385,6 +419,7 @@ async function init() {
     state.ready = true;
 
     buildChips();
+    fillHelpCategories();
     updateChips();
     updateGenerateHint();
     els.prev.disabled = false;
