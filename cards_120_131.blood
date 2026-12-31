@@ -1,0 +1,20 @@
+namespace etiquette
+
+/// Cards 120 to 131. Called from `card` in main.blood.
+pub fn cards_120(i: u64) -> Card {
+    match i {
+        0 => Card { category: 20, title: "Share in small steps", body: "Start with a little about yourself and see how the other person answers. If they share back, you can go a little deeper.", tip: "One short story is enough for a first talk." }
+        1 => Card { category: 20, title: "Match the room", body: "Deep personal stories fit a quiet meal or a close friend. At work or in a large group, keep to lighter news.", tip: "Ask yourself who can hear you before you speak." }
+        2 => Card { category: 20, title: "Check before you go deep", body: "If you are about to share something heavy, ask first: 'Can I tell you something personal?' It gives the other person a chance to say yes.", tip: "The other person can listen better when they are ready." }
+        3 => Card { category: 20, title: "Keep other people's secrets", body: "Your story often includes other people. Do not share their private news or health just to explain your own day.", tip: "Tell your own part and leave their names out." }
+        4 => Card { category: 20, title: "You do not owe your whole story", body: "If a question is too personal, say 'I would rather not go into that' and change the subject. You do not need a reason.", tip: "'That is a long story for another day' is a polite way out." }
+        5 => Card { category: 20, title: "Do not use a secret as a test", body: "Sharing something private to check if someone is loyal can push them away. Say what you need in clear words instead.", tip: "Ask for trust. Do not test it." }
+        6 => Card { category: 21, title: "Decide what you will accept", body: "Before a hard talk, pick one behavior that must change and one line you will not cross. A clear limit is easier to keep.", tip: "Write your limit down before the talk." }
+        7 => Card { category: 21, title: "Say your limit in one short sentence", body: "Long lists of complaints invite an argument. Say what you need and stop: 'Please do not shout at me.'", tip: "If the other person pushes back, repeat the same sentence. Do not add more." }
+        8 => Card { category: 21, title: "Deal with the problem, not the person", body: "Talk about what happened and what you want next. Do not label the person as bad or hopeless.", tip: "Use facts: what they did, when, and how it affects the group." }
+        9 => Card { category: 21, title: "Do not try to win the argument", body: "A difficult person may want a fight more than a solution. End the talk when it goes in circles, and pick it up later if needed.", tip: "'Let us stop here' is a full answer." }
+        10 => Card { category: 21, title: "Ask for help when it repeats", body: "If a person keeps breaking the limit, you do not have to handle it alone. Tell a manager, a host or a family member, and keep a short note of what happened.", tip: "Bring dates and words, not only feelings." }
+        11 => Card { category: 21, title: "Limit time and access", body: "You can keep a difficult person in your life and still keep them at a distance. Use short replies, meet in a group, or leave early.", tip: "You do not need to explain a short reply." }
+        _ => Card { category: 0, title: "", body: "", tip: "" }
+    }
+}
