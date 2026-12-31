@@ -8,8 +8,8 @@ struct Card {
     tip: str,
 }
 
-const CARD_COUNT: u64 = 120
-const CATEGORY_COUNT: u64 = 20
+const CARD_COUNT: u64 = 132
+const CATEGORY_COUNT: u64 = 22
 
 pub fn category_name(c: u64) -> str {
     match c {
@@ -33,6 +33,8 @@ pub fn category_name(c: u64) -> str {
         17 => "Toilet protocol"
         18 => "Responding to rude behavior"
         19 => "Texting and online etiquette"
+        20 => "Self-disclosure"
+        21 => "Dealing with difficult people"
         _ => ""
     }
 }
@@ -59,6 +61,8 @@ pub fn category_blurb(c: u64) -> str {
         17 => "A shared toilet is a small test of manners."
         18 => "You do not have to match rude with rude. Stay calm and stay safe."
         19 => "The same manners apply on a screen, with a few new rules."
+        20 => "How much to share, when to share it, and how to keep a private thing private."
+        21 => "You cannot change a hard person. You can keep your calm and your limits."
         _ => ""
     }
 }
@@ -75,6 +79,9 @@ pub fn card(i: u64) -> Card {
     }
     if i < 120 {
         return cards_90(i - 90)
+    }
+    if i < 132 {
+        return cards_120(i - 120)
     }
     Card { category: 0, title: "", body: "", tip: "" }
 }
@@ -258,9 +265,9 @@ pub fn main() {
 
 // ---- Tests ----
 
-test "catalog has twenty categories and 120 cards, six per category" {
-    assert CARD_COUNT == 120
-    assert CATEGORY_COUNT == 20
+test "catalog has twenty-two categories and 132 cards, six per category" {
+    assert CARD_COUNT == 132
+    assert CATEGORY_COUNT == 22
     let total: u64 = 0
     for c in 0..CATEGORY_COUNT {
         assert category_name(c).len() > 0
@@ -290,6 +297,8 @@ test "catalog JSON is formed as expected" {
     assert s.ends_with("]}")
     assert s.contains("\"title\":\"Say your name first\"")
     assert s.contains("\"title\":\"Wash your hands, every time\"")
+    assert s.contains("\"title\":\"Share in small steps\"")
+    assert s.contains("\"title\":\"Decide what you will accept\"")
     assert s.len() == b.len()
     let zero: u8 = 0
     let buf = Vec.filled(64, zero)
@@ -313,7 +322,7 @@ test "all-category navigation walks every card" {
     let step = next_card(CATEGORY_COUNT.to_u32(), 0)
     assert step == 1
     let back = previous_card(CATEGORY_COUNT.to_u32(), 0)
-    assert back == 119
+    assert back == 131
 }
 
 test "random pick stays in the category and changes the card" {
@@ -325,6 +334,8 @@ test "random pick stays in the category and changes the card" {
     let c = pick_random(19, a, 1)
     assert category_of(c) == 19
     let any = pick_random(CATEGORY_COUNT.to_u32(), 5, 42)
-    assert any < 120
+    assert any < 132
     assert any != 5
+    let d = pick_random(21, 999, 9)
+    assert category_of(d) == 21
 }
