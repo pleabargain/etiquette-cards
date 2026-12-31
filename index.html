@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modern Etiquette — Contemporary etiquette cards</title>
-  <meta name="description" content="Contemporary etiquette cards for meeting people, dining, doors, cars, elevators, smoking, quiet moments and bold style. Pick a category, generate a card, or step through them one by one. Share any card.">
+  <meta name="description" content="Contemporary etiquette cards for meeting people, dining, restaurants, doors, cars, elevators, smoking, quiet moments, bold style, introductions, paying the bill, toilets, rude behavior and more. Pick a category, generate a card, or step through them one by one. Share any card.">
   <meta name="theme-color" content="#f3ede2">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23f7f1e5'%3EE%3C/text%3E%3C/svg%3E">
@@ -18,13 +18,19 @@
         <span class="mark" aria-hidden="true">E</span>
         <span>Modern Etiquette</span>
       </a>
-      <span class="wasm-pill" title="The cards and card logic run in a WebAssembly module built with Blood">Runs in WebAssembly</span>
+      <div class="topbar-actions">
+        <span class="wasm-pill" title="The cards and card logic run in a WebAssembly module built with Blood">Runs in WebAssembly</span>
+        <button id="help-open" class="help-btn" type="button" aria-haspopup="dialog" aria-controls="help-dialog">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>Help</span>
+        </button>
+      </div>
     </div>
 
     <div class="hero">
       <p class="eyebrow">Contemporary etiquette cards</p>
       <h1>Good manners,<br>updated for today.</h1>
-      <p class="lede">Ten everyday situations. Sixty short cards. Pick a category, generate a new card, step through them one by one, and share any card that is worth passing on.</p>
+      <p class="lede">Twenty everyday situations. 120 short cards. Pick a category, generate a new card, step through them one by one, and share any card that is worth passing on.</p>
     </div>
   </header>
 
@@ -39,7 +45,7 @@
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
         <span id="generate-label">Generate new etiquette</span>
       </button>
-      <p id="generate-hint" class="generate-hint">A random card from all ten categories</p>
+      <p id="generate-hint" class="generate-hint">A random card from all twenty categories</p>
     </section>
 
     <section class="stage" aria-label="Etiquette card">
@@ -79,9 +85,27 @@
   </main>
 
   <footer class="site-footer">
-    <p><span id="footer-stats">60 etiquette cards · 10 categories</span> · Built with <a href="https://github.com/anomalyco/blood" rel="noopener">Blood</a>, running in WebAssembly.</p>
+    <p><span id="footer-stats">120 etiquette cards · 20 categories</span> · Built with <a href="https://github.com/anomalyco/blood" rel="noopener">Blood</a>, running in WebAssembly.</p>
     <p><a href="https://github.com/pleabargain/etiquette-cards" rel="noopener">Source on GitHub</a></p>
   </footer>
+
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div class="help-head">
+      <h2 id="help-title">How to use this app</h2>
+      <button id="help-close" class="help-close" type="button" aria-label="Close help">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <ol class="help-steps">
+      <li><strong>Pick a category.</strong> Use the chips above the card. <em>All categories</em> mixes every category.</li>
+      <li><strong>Step through a category.</strong> <em>Previous</em> and <em>Next</em> move one card at a time and wrap around. The <kbd>←</kbd> and <kbd>→</kbd> keys do the same.</li>
+      <li><strong>Generate a new card.</strong> The button picks a random card from the selected category, or from all categories. It does not repeat the card on screen when another card is available.</li>
+      <li><strong>Share a card.</strong> <em>Share this card</em> sends the card text and a direct link. If the browser cannot share, the text and link are copied to the clipboard.</li>
+      <li><strong>Open a shared link.</strong> A link that ends in <code>#card=N</code> opens that card and its category.</li>
+    </ol>
+    <p class="help-note">All cards and the card logic live in a WebAssembly module built with Blood. The page needs JavaScript to load it.</p>
+    <p class="help-note"><strong>Categories:</strong> <span id="help-categories"></span></p>
+  </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript">This app needs JavaScript to load the WebAssembly module.</p></noscript>
