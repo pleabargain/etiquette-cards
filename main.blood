@@ -1,1 +1,330 @@
-PLACEHOLDER
+namespace etiquette
+
+/// One contemporary etiquette card. `category` is an index into CATEGORIES.
+struct Card {
+    category: u32,
+    title: str,
+    body: str,
+    tip: str,
+}
+
+const CARD_COUNT: u64 = 120
+const CATEGORY_COUNT: u64 = 20
+
+pub fn category_name(c: u64) -> str {
+    match c {
+        0 => "Meeting new people"
+        1 => "Dining"
+        2 => "Dining in a restaurant"
+        3 => "Entering and exiting a building"
+        4 => "Entering and exiting a car"
+        5 => "Entering and exiting an elevator"
+        6 => "Smoking and vaping"
+        7 => "Keeping your voice down"
+        8 => "When to be quiet"
+        9 => "Reacting to outrageous clothing"
+        10 => "Topics to discuss"
+        11 => "Older and younger people"
+        12 => "Giving and receiving compliments"
+        13 => "Interacting with strangers"
+        14 => "Introductions"
+        15 => "Paying the bill"
+        16 => "Restaurant protocol"
+        17 => "Toilet protocol"
+        18 => "Responding to rude behavior"
+        19 => "Texting and online etiquette"
+        _ => ""
+    }
+}
+
+pub fn category_blurb(c: u64) -> str {
+    match c {
+        0 => "First impressions in a world of names, screens and mixed social norms."
+        1 => "Sharing food at a table, from the first invitation to the last bite."
+        2 => "Restaurant manners that respect your table, the staff and the people around you."
+        3 => "Doors, queues and shared entrances."
+        4 => "Getting in and out safely, and behaving well on the road."
+        5 => "A small space, shared by many."
+        6 => "Where smoke and vapor are welcome, and where they are not."
+        7 => "Shared spaces are quieter than you think."
+        8 => "Sometimes the kindest thing is silence."
+        9 => "When someone's style is bold, the best response is usually simple."
+        10 => "Good talk needs good material. Keep a few topics ready."
+        11 => "Age changes pace, not worth. Adjust without talking down."
+        12 => "A kind word lands better when it is specific, sincere and short."
+        13 => "Short, safe and polite works for people you will never meet again."
+        14 => "A good introduction gives two people a reason to talk."
+        15 => "Plan who pays before the plates are cleared."
+        16 => "Small habits that respect the staff, the kitchen and the next guests."
+        17 => "A shared toilet is a small test of manners."
+        18 => "You do not have to match rude with rude. Stay calm and stay safe."
+        19 => "The same manners apply on a screen, with a few new rules."
+        _ => ""
+    }
+}
+
+pub fn card(i: u64) -> Card {
+    if i < 30 {
+        return cards_0(i)
+    }
+    if i < 60 {
+        return cards_30(i - 30)
+    }
+    if i < 90 {
+        return cards_60(i - 60)
+    }
+    if i < 120 {
+        return cards_90(i - 90)
+    }
+    Card { category: 0, title: "", body: "", tip: "" }
+}
+
+/// Number of cards in a category. `cat >= CATEGORY_COUNT` means all categories.
+pub fn category_size(cat: u32) -> u64 {
+    let want = cat.to_u64()
+    loop (i: u64 = 0, n: u64 = 0) {
+        if i >= CARD_COUNT {
+            break n
+        } else if want >= CATEGORY_COUNT || card(i).category == want {
+            continue(i + 1, n + 1)
+        } else {
+            continue(i + 1, n)
+        }
+    }
+}
+
+/// Global card index of the `nth` card in a category. `cat >= CATEGORY_COUNT` means all.
+pub fn card_in_category(cat: u32, nth: u64) -> u32 {
+    let want = cat.to_u64()
+    if want >= CATEGORY_COUNT {
+        return nth.to_u32()
+    }
+    loop (i: u64 = 0, seen: u64 = 0) {
+        if i >= CARD_COUNT {
+            break 0
+        } else if card(i).category == want {
+            if seen == nth {
+                break i.to_u32()
+            } else {
+                continue(i + 1, seen + 1)
+            }
+        } else {
+            continue(i + 1, seen)
+        }
+    }
+}
+
+/// Position of `cur` inside a category, or -1 if it is not in that category.
+pub fn rank_in_category(cat: u32, cur: u32) -> i64 {
+    let want = cat.to_u64()
+    let cur64 = cur.to_u64()
+    let missing: i64 = -1
+    loop (i: u64 = 0, seen: u64 = 0) {
+        if i >= CARD_COUNT {
+            break missing
+        } else if want >= CATEGORY_COUNT || card(i).category == want {
+            if i == cur64 {
+                break seen.to_i64()
+            } else {
+                continue(i + 1, seen + 1)
+            }
+        } else {
+            continue(i + 1, seen)
+        }
+    }
+}
+
+fn push_json_str(mut b: std.bytes.Bytes, s: str) {
+    b.push_str("\"")
+    b.push_str(s)
+    b.push_str("\"")
+}
+
+pub fn build_catalog() -> std.bytes.Bytes {
+    let b = std.bytes.Bytes.new()
+    b.push_str("{\"categories\":[")
+    for c in 0..CATEGORY_COUNT {
+        if c > 0 {
+            b.push_str(",")
+        }
+        b.push_str("{\"name\":")
+        push_json_str(mut b, category_name(c))
+        b.push_str(",\"blurb\":")
+        push_json_str(mut b, category_blurb(c))
+        b.push_str("}")
+    }
+    b.push_str("],\"cards\":[")
+    for i in 0..CARD_COUNT {
+        if i > 0 {
+            b.push_str(",")
+        }
+        let cd = card(i)
+        b.push_str("{\"category\":")
+        b.push_u64(cd.category.to_u64())
+        b.push_str(",\"title\":")
+        push_json_str(mut b, cd.title)
+        b.push_str(",\"body\":")
+        push_json_str(mut b, cd.body)
+        b.push_str(",\"tip\":")
+        push_json_str(mut b, cd.tip)
+        b.push_str("}")
+    }
+    b.push_str("]}")
+    b
+}
+
+fn copy_into(b: std.bytes.Bytes, mut out: [u8]) -> u32 {
+    let v = b.view_of()
+    let n = std.num.min(v.len(), out.len())
+    for i in 0..n {
+        out[i] = v[i]
+    }
+    n.to_u32()
+}
+
+// ---- WebAssembly exports ----
+
+@export("card_count")
+pub fn card_count() -> u32 {
+    CARD_COUNT.to_u32()
+}
+
+@export("category_count")
+pub fn category_count() -> u32 {
+    CATEGORY_COUNT.to_u32()
+}
+
+@export("catalog_len")
+pub fn catalog_len() -> u32 {
+    build_catalog().len().to_u32()
+}
+
+/// Writes the catalog JSON into `out` and returns the number of bytes written.
+@export("catalog_json")
+pub fn catalog_json(mut out: [u8]) -> u32 {
+    copy_into(build_catalog(), mut out)
+}
+
+/// Picks a random card in `cat` (or all categories when `cat >= CATEGORY_COUNT`).
+/// It avoids `avoid` when the category has another card, so a refresh changes the card.
+@export("pick_random")
+pub fn pick_random(cat: u32, avoid: u32, seed: u32) -> u32 {
+    let n = category_size(cat)
+    if n == 0 {
+        return 0
+    }
+    let mixed: u64 = seed.to_u64().wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    let raw = (mixed >> 33) % n
+    let p = rank_in_category(cat, avoid)
+    let chosen = if p >= 0 && n > 1 && raw == p.to_u64() { (raw + 1) % n } else { raw }
+    card_in_category(cat, chosen)
+}
+
+/// Next card in `cat`, wrapping around. If `current` is not in `cat`, this returns the first card.
+@export("next_card")
+pub fn next_card(cat: u32, current: u32) -> u32 {
+    let n = category_size(cat)
+    if n == 0 {
+        return current
+    }
+    let r = rank_in_category(cat, current)
+    if r < 0 {
+        return card_in_category(cat, 0)
+    }
+    card_in_category(cat, (r.to_u64() + 1) % n)
+}
+
+/// Previous card in `cat`, wrapping around. If `current` is not in `cat`, this returns the first card.
+@export("previous_card")
+pub fn previous_card(cat: u32, current: u32) -> u32 {
+    let n = category_size(cat)
+    if n == 0 {
+        return current
+    }
+    let r = rank_in_category(cat, current)
+    if r < 0 {
+        return card_in_category(cat, 0)
+    }
+    card_in_category(cat, (r.to_u64() + n - 1) % n)
+}
+
+@export("category_of")
+pub fn category_of(card_index: u32) -> u32 {
+    card(card_index.to_u64()).category
+}
+
+pub fn main() {
+}
+
+// ---- Tests ----
+
+test "catalog has twenty categories and 120 cards, six per category" {
+    assert CARD_COUNT == 120
+    assert CATEGORY_COUNT == 20
+    let total: u64 = 0
+    for c in 0..CATEGORY_COUNT {
+        assert category_name(c).len() > 0
+        assert category_blurb(c).len() > 0
+        assert category_size(c.to_u32()) == 6
+        total += category_size(c.to_u32())
+    }
+    assert total == CARD_COUNT
+    assert category_size(CATEGORY_COUNT.to_u32()) == CARD_COUNT
+}
+
+test "every card has text and fits its category" {
+    for i in 0..CARD_COUNT {
+        let c = card(i)
+        assert c.title.len() > 0
+        assert c.body.len() > 0
+        assert c.tip.len() > 0
+        assert c.category.to_u64() < CATEGORY_COUNT
+        assert category_of(i.to_u32()) == c.category
+    }
+}
+
+test "catalog JSON is formed as expected" {
+    let b = build_catalog()
+    let s = b.to_str() ?? ""
+    assert s.starts_with("{\"categories\":[")
+    assert s.ends_with("]}")
+    assert s.contains("\"title\":\"Say your name first\"")
+    assert s.contains("\"title\":\"Wash your hands, every time\"")
+    assert s.len() == b.len()
+    let zero: u8 = 0
+    let buf = Vec.filled(64, zero)
+    let n = copy_into(b, mut buf.items.slice_mut(0, 64))
+    assert n == 64
+}
+
+test "next and previous wrap inside a category" {
+    let first = card_in_category(1, 0)
+    let last = card_in_category(1, 5)
+    assert next_card(1, last) == first
+    assert previous_card(1, first) == last
+    assert next_card(1, 999) == first
+    assert previous_card(1, 999) == first
+    assert next_card(1, first) == card_in_category(1, 1)
+}
+
+test "all-category navigation walks every card" {
+    let start = next_card(CATEGORY_COUNT.to_u32(), 999)
+    assert start == 0
+    let step = next_card(CATEGORY_COUNT.to_u32(), 0)
+    assert step == 1
+    let back = previous_card(CATEGORY_COUNT.to_u32(), 0)
+    assert back == 119
+}
+
+test "random pick stays in the category and changes the card" {
+    let a = pick_random(2, 999, 12345)
+    assert category_of(a) == 2
+    let b = pick_random(2, a, 77)
+    assert b != a
+    assert category_of(b) == 2
+    let c = pick_random(19, a, 1)
+    assert category_of(c) == 19
+    let any = pick_random(CATEGORY_COUNT.to_u32(), 5, 42)
+    assert any < 120
+    assert any != 5
+}
