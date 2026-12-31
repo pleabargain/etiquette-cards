@@ -1,0 +1,379 @@
+namespace etiquette
+
+/// One contemporary etiquette card. `category` is an index into CATEGORIES.
+struct Card {
+    category: u32,
+    title: str,
+    body: str,
+    tip: str,
+}
+
+const CARD_COUNT: u64 = 60
+const CATEGORY_COUNT: u64 = 10
+
+pub fn category_name(c: u64) -> str {
+    match c {
+        0 => "Meeting new people"
+        1 => "Dining"
+        2 => "Dining in a restaurant"
+        3 => "Entering and exiting a building"
+        4 => "Entering and exiting a car"
+        5 => "Entering and exiting an elevator"
+        6 => "Smoking and vaping"
+        7 => "Keeping your voice down"
+        8 => "When to be quiet"
+        9 => "Reacting to outrageous clothing"
+        _ => ""
+    }
+}
+
+pub fn category_blurb(c: u64) -> str {
+    match c {
+        0 => "First impressions in a world of names, screens and mixed social norms."
+        1 => "Sharing food at a table, from the first invitation to the last bite."
+        2 => "Restaurant manners that respect your table, the staff and the people around you."
+        3 => "Doors, queues and shared entrances."
+        4 => "Getting in and out safely, and behaving well on the road."
+        5 => "A small space, shared by many."
+        6 => "Where smoke and vapor are welcome, and where they are not."
+        7 => "Shared spaces are quieter than you think."
+        8 => "Sometimes the kindest thing is silence."
+        9 => "When someone's style is bold, the best response is usually simple."
+        _ => ""
+    }
+}
+
+pub fn card(i: u64) -> Card {
+    match i {
+        // 0. Meeting new people
+        0 => Card { category: 0, title: "Say your name first", body: "When you join a group, offer your name before asking for theirs. It eases the pressure and gives others a clear cue to introduce themselves.", tip: "Add one small detail, such as how you know the host." }
+        1 => Card { category: 0, title: "Repeat the name back", body: "Use a new name once in the conversation to help you remember it. If it slips, ask again and say you want to get it right.", tip: "Write the name down or save it in your phone after you part." }
+        2 => Card { category: 0, title: "Offer a hand only if it fits", body: "A handshake is still common in many professional settings, but read the room. A nod, a smile or a brief wave works well when a handshake is not welcome.", tip: "Let the other person offer first when you are unsure." }
+        3 => Card { category: 0, title: "Ask open, easy questions", body: "Swap 'What do you do?' for questions about interests, the event or the neighborhood. It gives people a chance to choose how much to share.", tip: "Follow the answer with a second question before you talk about yourself." }
+        4 => Card { category: 0, title: "Name the connection you want", body: "On social media, add a short note with a request to connect. Tell the person where you met or why you would like to stay in touch.", tip: "A blank follow request often feels like spam." }
+        5 => Card { category: 0, title: "Close the chat with a next step", body: "End a first conversation warmly and say if you would like to talk again. A simple 'It was good to meet you' is enough.", tip: "If you exchange contacts, send a short message the same day or the next." }
+
+        // 1. Dining
+        6 => Card { category: 1, title: "Ask before you bring someone", body: "A dinner invitation is usually for the person invited. Ask the host before you bring a guest, a child or a pet.", tip: "Offer to bring a dish or a drink when you ask." }
+        7 => Card { category: 1, title: "Wait for the host to start", body: "Pick up your fork when the host sits down or invites everyone to begin. At a shared table, wait until most people are served.", tip: "If the host says 'Please start', begin with the others." }
+        8 => Card { category: 1, title: "Keep your phone off the table", body: "Put your phone on silent and out of sight during the meal. Check it only if you need to, and say a quick 'Sorry, I need to take this'.", tip: "Place it in a pocket or bag rather than face down on the table." }
+        9 => Card { category: 1, title: "Pass food with care", body: "Pass the bread, salt and dishes to your neighbor without reaching across them. Salt and pepper travel together.", tip: "Take butter and condiments onto your own plate before you pass them on." }
+        10 => Card { category: 1, title: "Serve yourself what you will eat", body: "Take a portion you can finish, especially when the host cooked for a small group. It is fine to say the food is too much for you.", tip: "Compliment the cook and ask about the dish." }
+        11 => Card { category: 1, title: "Offer to help, then follow the host", body: "At a friend's home, offer to clear plates or bring something to the kitchen. Then do what the host prefers, even if that means sitting back down.", tip: "A small thank-you message the next day is always welcome." }
+
+        // 2. Dining in a restaurant
+        12 => Card { category: 2, title: "Book ahead and arrive on time", body: "Reserve a table for busy nights or large groups, and call if you will be late or need to cancel. A table held for no-shows hurts a small restaurant.", tip: "Cancel at least a few hours before if plans change." }
+        13 => Card { category: 2, title: "Be ready to order", body: "Look at the menu before the server comes to your table if you can. When you are ready, close the menu or catch their eye.", tip: "Ask for a minute if you are still deciding. It is better than guessing." }
+        14 => Card { category: 2, title: "Treat staff with patience", body: "Ask for changes politely and say thank you. If something is wrong, describe the problem without blame and give them a chance to fix it.", tip: "Raise an issue when it happens, not at the end of the meal." }
+        15 => Card { category: 2, title: "Order what fits the group", body: "For shared dishes, say what you would like and ask whether others agree. Avoid taking the last piece unless you check first.", tip: "Split shared plates fairly, especially if some at the table eat less." }
+        16 => Card { category: 2, title: "Choose a fair tip", body: "Check whether service is already included, then tip according to local custom. In places where tipping is usual, 15 to 20 percent is a common guide for good service.", tip: "If you split the bill, make sure the tip is not left out." }
+        17 => Card { category: 2, title: "Keep the table calm and clear", body: "Keep your voice low, sit with your chair near the table and keep bags out of the aisle. When you leave, leave the table tidy for the next guests.", tip: "A short thank-you to the staff as you leave is a nice touch." }
+
+        // 3. Entering and exiting a building
+        18 => Card { category: 3, title: "Hold the door for the person behind you", body: "Check the distance before you hold a door, and hold it for one or two people, not the whole street. Say thank you when someone holds it for you.", tip: "If someone is pushing a stroller or using a cane, give them room and hold the door open wide." }
+        19 => Card { category: 3, title: "Step aside at the entrance", body: "Move past the doorway before you stop to scroll, talk or fold an umbrella. Busy entrances are for moving through.", tip: "Stand to one side of the doors when you wait for someone." }
+        20 => Card { category: 3, title: "Enter a queue from the end", body: "Join a line from the back, even if a friend is already near the front. Be clear if you are holding a place for someone.", tip: "Do not wave friends into a long line without asking the people behind you." }
+        21 => Card { category: 3, title: "Check your bag at the door", body: "Leave wet umbrellas in the stand and wipe your shoes if the floor is wet. Keep big backpacks close to your body in narrow halls.", tip: "A quick knock or a hello when you enter a home is still the right move." }
+        22 => Card { category: 3, title: "Let people leave first", body: "Give way to people coming out before you push in. Stand clear of the exit and keep the path open when you wait for a ride or a friend.", tip: "Do not gather in a doorway for a long chat. Move to the side." }
+        23 => Card { category: 3, title: "Close the door softly", body: "Do not let doors slam behind you, at home or in a shared building. In a quiet building, ease the door shut with the handle turned.", tip: "Hold a lift door only when it is safe for the people inside." }
+
+        // 4. Entering and exiting a car
+        24 => Card { category: 4, title: "Choose the right seat", body: "If you are a guest and no one says otherwise, sit in the front passenger seat when the driver is alone. If a friend or a colleague is driving you, do not treat the back seat like a taxi.", tip: "Ask where the driver would like you to sit if others are riding too." }
+        25 => Card { category: 4, title: "Open the door with care", body: "Check for cyclists, pedestrians and parked cars before you open a car door. Open it with the hand on the far side of the door to slow down and look back.", tip: "Children should get out on the sidewalk side." }
+        26 => Card { category: 4, title: "Put the phone away as a passenger", body: "Do not grab the wheel or shout at traffic. Offer to help with directions or the playlist, and let the driver focus.", tip: "Deal with loud calls or messages after you arrive." }
+        27 => Card { category: 4, title: "Close the door gently", body: "Pull or push the door until it latches, without a slam. In a borrowed car or a shared ride, be gentle with the door and the seat.", tip: "Check you have your phone, bag and umbrella before you walk away." }
+        28 => Card { category: 4, title: "Wait for the car to stop", body: "Keep your seat belt on until the car is parked. Unbuckle and reach into the back only after the driver says it is safe.", tip: "Thank the driver before you leave." }
+        29 => Card { category: 4, title: "Exit into traffic safely", body: "Open the door on the curb side when you can. Look for bikes and cars before you step out, and never leave a child alone in the car.", tip: "Walk around the car to the sidewalk rather than through traffic." }
+
+        // 5. Entering and exiting an elevator
+        30 => Card { category: 5, title: "Let riders out first", body: "Stand to one side of the doors and let everyone inside leave before you step in. Then enter, and press your floor.", tip: "Hold the door open button for someone walking toward the lift if they are close." }
+        31 => Card { category: 5, title: "Offer to press the button", body: "In a busy lift, offer to press another person's floor or hold the door. Do not press the door-close button when someone is coming.", tip: "Say 'Which floor?' and press it for them." }
+        32 => Card { category: 5, title: "Stand facing the doors", body: "Move to the back or side of the car so others can fit. Keep your backpack close and your arms down.", tip: "Step out briefly if you need to take a call when the lift is full." }
+        33 => Card { category: 5, title: "Keep the lift quiet", body: "Talk at a low volume and skip speakerphone calls. If you are on a call, finish it quickly or step out at the next stop.", tip: "A quick nod is enough. No need for a full conversation in a crowded lift." }
+        34 => Card { category: 5, title: "Give space to strollers, wheelchairs and dogs", body: "Priority goes to people with wheelchairs, strollers, older people and assistance dogs. Wait for the next lift if one is already full.", tip: "Ask before you pet or reach toward a service dog." }
+        35 => Card { category: 5, title: "Step out when you reach your floor", body: "Say 'Excuse me' if you need to pass, and step out quickly. In a lift full of people, exit first and let the others continue.", tip: "If you press a wrong button, just say 'Sorry' and correct it." }
+
+        // 6. Smoking and vaping
+        36 => Card { category: 6, title: "Outside only, unless the place allows it", body: "Smoke only where it is allowed, and never where a sign says no smoking or vaping. Rules differ by city, so check local signs and laws.", tip: "When in doubt, step outside and away from the entrance." }
+        37 => Card { category: 6, title: "Stay away from doorways and windows", body: "Smoke and vape at least a few meters from doors, open windows and air intakes. Smoke drifts into people's homes and workplaces.", tip: "Follow the building's marked smoking area, not just the nearest curb." }
+        38 => Card { category: 6, title: "Ask before you vape near others", body: "Vaping still makes an aerosol that others breathe. In a car, a friend's home or a busy outdoor table, ask first.", tip: "Never vape indoors where smoking is banned." }
+        39 => Card { category: 6, title: "Respect children, food and crowds", body: "Do not smoke around children, in playgrounds, at outdoor dining tables or in dense crowds. Move to a clear spot.", tip: "Hold your cigarette away from other people when you pass by." }
+        40 => Card { category: 6, title: "Dispose of butts and pods properly", body: "Use an ashtray or a bin, not the street or a planter. Carry your dog-ends if there is no bin nearby.", tip: "A small portable ashtray keeps your pockets and the street clean." }
+        41 => Card { category: 6, title: "Do not smoke while you walk through a crowd", body: "Stop and step to the side if you need to light up, especially in a busy street or a queue. Smoke at face height is not a nice surprise.", tip: "If someone asks you to put it out, do so politely." }
+
+        // 7. Keeping your voice down
+        42 => Card { category: 7, title: "Use a low voice in shared spaces", body: "In a cafe, shop, bus or waiting room, speak a little softer than you do at home. Check whether the person beside you can hear you clearly.", tip: "If people turn to look, that is your cue to lower your voice." }
+        43 => Card { category: 7, title: "Use your phone, not speakerphone", body: "Hold the phone close or use headphones in public. Speakerphone is for a private room or an empty street.", tip: "Send a message if you will be on a busy train or in a quiet carriage." }
+        44 => Card { category: 7, title: "Do not call across a room", body: "Walk over to the person instead of shouting their name. It is faster and does not pull everyone into your conversation.", tip: "A small wave is enough to get attention." }
+        45 => Card { category: 7, title: "Match the room", body: "Libraries, places of worship, clinics, theaters and quiet carriages have their own lower level. Look and listen, then match.", tip: "Put your phone on silent before you enter." }
+        46 => Card { category: 7, title: "Keep headphone volume private", body: "Turn down the volume so others cannot hear it. If you can hear it in a quiet room, so can the person next to you.", tip: "Use closed headphones or earbuds in shared spaces." }
+        47 => Card { category: 7, title: "Be aware of your group", body: "A group of three can get louder than one person alone. Check your table's volume compared with the next table.", tip: "If you must tell a story with a loud punchline, save it for later." }
+
+        // 8. When to be quiet
+        48 => Card { category: 8, title: "When someone is speaking to the group", body: "Stop talking when a host makes a toast, a teacher starts a class or a speaker takes the floor. Give your full attention.", tip: "Put your phone face down while you listen." }
+        49 => Card { category: 8, title: "When someone is upset", body: "Let a person finish and sit with them before you offer advice. Do not fill the pause with a joke.", tip: "Ask 'Do you want ideas, or just a listener?'" }
+        50 => Card { category: 8, title: "During a performance or a film", body: "Keep talking, snacks and phone light to a minimum until the lights come up. If you must leave, do it between acts or scenes.", tip: "Unwrap candy before the show begins." }
+        51 => Card { category: 8, title: "In an online meeting", body: "Mute your microphone when you are not speaking, and do not type loudly or talk to people in the room. Use the chat for side notes.", tip: "Say your name when you start to speak." }
+        52 => Card { category: 8, title: "When you walk into a new place", body: "Pause for a moment to read the room before you speak. You will notice a service, a prayer or a meeting already in progress.", tip: "Wait by the door until it is clear it is fine to enter." }
+        53 => Card { category: 8, title: "After you ask a question", body: "Give the other person a few seconds to think. Resist the urge to fill every silence with more words.", tip: "Count to three in your head before you speak again." }
+
+        // 9. Reacting to outrageous clothing
+        54 => Card { category: 9, title: "Do not stare", body: "A quick glance is normal. A long look is not. Look away and go on with your day.", tip: "If you are talking to the person, keep your eyes on their face, not their outfit." }
+        55 => Card { category: 9, title: "Remember it is not your business", body: "Clothing, hair and makeup are personal choices. Unless someone asks for your opinion, you do not need to give one.", tip: "Ask yourself whether the comment is kind and needed. If not, skip it." }
+        56 => Card { category: 9, title: "Give a compliment, not a verdict", body: "If you want to say something nice, comment on one choice, like the color or the confidence. Avoid words like 'weird', 'too much' or 'really?'.", tip: "Try 'That jacket is great' instead of 'What are you wearing?'." }
+        57 => Card { category: 9, title: "Do not assume it is a costume", body: "People dress boldly for many reasons, not only for a costume party. Do not assume or ask if they are in a costume.", tip: "If it is a costume, they will tell you." }
+        58 => Card { category: 9, title: "Mind your children and your camera", body: "Teach children not to point or whisper about someone's look. Do not take photos or videos of people without their consent.", tip: "If a child asks a loud question, answer quietly and kindly." }
+        59 => Card { category: 9, title: "Treat them like everyone else", body: "Use the same friendly tone, eye contact and manners you would with anyone. The best sign of respect is that you do not make them a spectacle.", tip: "If someone invites a question about their look, answer with curiosity, not judgment." }
+
+        _ => Card { category: 0, title: "", body: "", tip: "" }
+    }
+}
+
+/// Number of cards in a category. `cat >= CATEGORY_COUNT` means all categories.
+pub fn category_size(cat: u32) -> u64 {
+    let want = cat.to_u64()
+    loop (i: u64 = 0, n: u64 = 0) {
+        if i >= CARD_COUNT {
+            break n
+        } else if want >= CATEGORY_COUNT || card(i).category == want {
+            continue(i + 1, n + 1)
+        } else {
+            continue(i + 1, n)
+        }
+    }
+}
+
+/// Global card index of the `nth` card in a category. `cat >= CATEGORY_COUNT` means all.
+pub fn card_in_category(cat: u32, nth: u64) -> u32 {
+    let want = cat.to_u64()
+    if want >= CATEGORY_COUNT {
+        return nth.to_u32()
+    }
+    loop (i: u64 = 0, seen: u64 = 0) {
+        if i >= CARD_COUNT {
+            break 0
+        } else if card(i).category == want {
+            if seen == nth {
+                break i.to_u32()
+            } else {
+                continue(i + 1, seen + 1)
+            }
+        } else {
+            continue(i + 1, seen)
+        }
+    }
+}
+
+/// Position of `cur` inside a category, or -1 if it is not in that category.
+pub fn rank_in_category(cat: u32, cur: u32) -> i64 {
+    let want = cat.to_u64()
+    let cur64 = cur.to_u64()
+    let missing: i64 = -1
+    loop (i: u64 = 0, seen: u64 = 0) {
+        if i >= CARD_COUNT {
+            break missing
+        } else if want >= CATEGORY_COUNT || card(i).category == want {
+            if i == cur64 {
+                break seen.to_i64()
+            } else {
+                continue(i + 1, seen + 1)
+            }
+        } else {
+            continue(i + 1, seen)
+        }
+    }
+}
+
+fn push_json_str(mut b: std.bytes.Bytes, s: str) {
+    b.push_str("\"")
+    b.push_str(s)
+    b.push_str("\"")
+}
+
+pub fn build_catalog() -> std.bytes.Bytes {
+    let b = std.bytes.Bytes.new()
+    b.push_str("{\"categories\":[")
+    for c in 0..CATEGORY_COUNT {
+        if c > 0 {
+            b.push_str(",")
+        }
+        b.push_str("{\"name\":")
+        push_json_str(mut b, category_name(c))
+        b.push_str(",\"blurb\":")
+        push_json_str(mut b, category_blurb(c))
+        b.push_str("}")
+    }
+    b.push_str("],\"cards\":[")
+    for i in 0..CARD_COUNT {
+        if i > 0 {
+            b.push_str(",")
+        }
+        let cd = card(i)
+        b.push_str("{\"category\":")
+        b.push_u64(cd.category.to_u64())
+        b.push_str(",\"title\":")
+        push_json_str(mut b, cd.title)
+        b.push_str(",\"body\":")
+        push_json_str(mut b, cd.body)
+        b.push_str(",\"tip\":")
+        push_json_str(mut b, cd.tip)
+        b.push_str("}")
+    }
+    b.push_str("]}")
+    b
+}
+
+fn copy_into(b: std.bytes.Bytes, mut out: [u8]) -> u32 {
+    let v = b.view_of()
+    let n = std.num.min(v.len(), out.len())
+    for i in 0..n {
+        out[i] = v[i]
+    }
+    n.to_u32()
+}
+
+// ---- WebAssembly exports ----
+
+@export("card_count")
+pub fn card_count() -> u32 {
+    CARD_COUNT.to_u32()
+}
+
+@export("category_count")
+pub fn category_count() -> u32 {
+    CATEGORY_COUNT.to_u32()
+}
+
+@export("catalog_len")
+pub fn catalog_len() -> u32 {
+    build_catalog().len().to_u32()
+}
+
+/// Writes the catalog JSON into `out` and returns the number of bytes written.
+@export("catalog_json")
+pub fn catalog_json(mut out: [u8]) -> u32 {
+    copy_into(build_catalog(), mut out)
+}
+
+/// Picks a random card in `cat` (or all categories when `cat >= 10`).
+/// It avoids `avoid` when the category has another card, so a refresh changes the card.
+@export("pick_random")
+pub fn pick_random(cat: u32, avoid: u32, seed: u32) -> u32 {
+    let n = category_size(cat)
+    if n == 0 {
+        return 0
+    }
+    let mixed: u64 = seed.to_u64().wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+    let raw = (mixed >> 33) % n
+    let p = rank_in_category(cat, avoid)
+    let chosen = if p >= 0 && n > 1 && raw == p.to_u64() { (raw + 1) % n } else { raw }
+    card_in_category(cat, chosen)
+}
+
+/// Next card in `cat`, wrapping around. If `current` is not in `cat`, this returns the first card.
+@export("next_card")
+pub fn next_card(cat: u32, current: u32) -> u32 {
+    let n = category_size(cat)
+    if n == 0 {
+        return current
+    }
+    let r = rank_in_category(cat, current)
+    if r < 0 {
+        return card_in_category(cat, 0)
+    }
+    card_in_category(cat, (r.to_u64() + 1) % n)
+}
+
+/// Previous card in `cat`, wrapping around. If `current` is not in `cat`, this returns the first card.
+@export("previous_card")
+pub fn previous_card(cat: u32, current: u32) -> u32 {
+    let n = category_size(cat)
+    if n == 0 {
+        return current
+    }
+    let r = rank_in_category(cat, current)
+    if r < 0 {
+        return card_in_category(cat, 0)
+    }
+    card_in_category(cat, (r.to_u64() + n - 1) % n)
+}
+
+@export("category_of")
+pub fn category_of(card_index: u32) -> u32 {
+    card(card_index.to_u64()).category
+}
+
+pub fn main() {
+}
+
+// ---- Tests ----
+
+test "catalog has ten categories and sixty cards, six per category" {
+    assert CARD_COUNT == 60
+    assert CATEGORY_COUNT == 10
+    let total: u64 = 0
+    for c in 0..CATEGORY_COUNT {
+        assert category_name(c).len() > 0
+        assert category_blurb(c).len() > 0
+        assert category_size(c.to_u32()) == 6
+        total += category_size(c.to_u32())
+    }
+    assert total == CARD_COUNT
+    assert category_size(CATEGORY_COUNT.to_u32()) == CARD_COUNT
+}
+
+test "every card has text and fits its category" {
+    for i in 0..CARD_COUNT {
+        let c = card(i)
+        assert c.title.len() > 0
+        assert c.body.len() > 0
+        assert c.tip.len() > 0
+        assert c.category.to_u64() < CATEGORY_COUNT
+        assert category_of(i.to_u32()) == c.category
+    }
+}
+
+test "catalog JSON is formed as expected" {
+    let b = build_catalog()
+    let s = b.to_str() ?? ""
+    assert s.starts_with("{\"categories\":[")
+    assert s.ends_with("]}")
+    assert s.contains("\"title\":\"Say your name first\"")
+    assert s.len() == b.len()
+    let zero: u8 = 0
+    let buf = Vec.filled(64, zero)
+    let n = copy_into(b, mut buf.items.slice_mut(0, 64))
+    assert n == 64
+}
+
+test "next and previous wrap inside a category" {
+    let first = card_in_category(1, 0)
+    let last = card_in_category(1, 5)
+    assert next_card(1, last) == first
+    assert previous_card(1, first) == last
+    assert next_card(1, 999) == first
+    assert previous_card(1, 999) == first
+    assert next_card(1, first) == card_in_category(1, 1)
+}
+
+test "all-category navigation walks every card" {
+    let start = next_card(CATEGORY_COUNT.to_u32(), 999)
+    assert start == 0
+    let step = next_card(CATEGORY_COUNT.to_u32(), 0)
+    assert step == 1
+    let back = previous_card(CATEGORY_COUNT.to_u32(), 0)
+    assert back == 59
+}
+
+test "random pick stays in the category and changes the card" {
+    let a = pick_random(2, 999, 12345)
+    assert category_of(a) == 2
+    let b = pick_random(2, a, 77)
+    assert b != a
+    assert category_of(b) == 2
+    let c = pick_random(9, a, 1)
+    assert category_of(c) == 9
+    let any = pick_random(CATEGORY_COUNT.to_u32(), 5, 42)
+    assert any < 60
+    assert any != 5
+}
