@@ -1,12 +1,12 @@
 # Modern Etiquette — contemporary etiquette cards
 
-A small WebAssembly web app with 120 contemporary etiquette cards across 20 everyday categories.
+A small WebAssembly web app with 132 contemporary etiquette cards across 22 everyday categories.
 
 **Live site:** https://pleabargain.github.io/etiquette-cards/
 
 ## What it does
 
-- Pick one of 20 categories, or **All categories**.
+- Pick one of 22 categories, or **All categories**.
 - Press **Help** in the header for a short guide to the app.
 - Press **Generate new etiquette** to get a random card. It never repeats the card on screen when another card is available.
 - Step through a category one by one with **Previous** / **Next**, or the arrow keys. When you pick a category, the app starts at its first card.
@@ -34,6 +34,8 @@ Categories:
 18. Toilet protocol
 19. Responding to rude behavior
 20. Texting and online etiquette
+21. Self-disclosure
+22. Dealing with difficult people
 
 ## How it is built
 
@@ -47,7 +49,7 @@ Categories:
 | Path | Purpose |
 | --- | --- |
 | `main.blood` | Category data, catalog JSON builder, wasm exports and tests |
-| `cards_0_29.blood`, `cards_30_59.blood`, `cards_60_89.blood`, `cards_90_119.blood` | Card text data, split into four source files |
+| `cards_0_29.blood`, `cards_30_59.blood`, `cards_60_89.blood`, `cards_90_119.blood`, `cards_120_131.blood` | Card text data, split into five source files |
 | `package.blood` | Blood package manifest |
 | `etiquette.wasm` | Compiled WebAssembly module (built by `build.sh` and by the deploy workflow) |
 | `index.html`, `styles.css`, `app.js` | Web front end, including the Help dialog |
