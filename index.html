@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern Etiquette — Contemporary etiquette cards</title>
+  <meta name="description" content="Contemporary etiquette cards for meeting people, dining, doors, cars, elevators, smoking, quiet moments and bold style. Pick a category, generate a card, or step through them one by one. Share any card.">
+  <meta name="theme-color" content="#f3ede2">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23f7f1e5'%3EE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="topbar">
+      <a class="wordmark" href="./" aria-label="Modern Etiquette home">
+        <span class="mark" aria-hidden="true">E</span>
+        <span>Modern Etiquette</span>
+      </a>
+      <span class="wasm-pill" title="The cards and card logic run in a WebAssembly module built with Blood">Runs in WebAssembly</span>
+    </div>
+
+    <div class="hero">
+      <p class="eyebrow">Contemporary etiquette cards</p>
+      <h1>Good manners,<br>updated for today.</h1>
+      <p class="lede">Ten everyday situations. Sixty short cards. Pick a category, generate a new card, step through them one by one, and share any card that is worth passing on.</p>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="picker" aria-labelledby="category-heading">
+      <h2 id="category-heading" class="section-label">Choose a category</h2>
+      <div id="chips" class="chips" role="group" aria-label="Etiquette categories"></div>
+    </section>
+
+    <section class="actions" aria-label="Card actions">
+      <button id="generate" class="btn btn-primary btn-generate" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+        <span id="generate-label">Generate new etiquette</span>
+      </button>
+      <p id="generate-hint" class="generate-hint">A random card from all ten categories</p>
+    </section>
+
+    <section class="stage" aria-label="Etiquette card">
+      <article id="card" class="card" aria-live="polite" aria-atomic="true" aria-busy="true">
+        <div class="card-top">
+          <span id="card-category" class="card-category"><span class="dot" aria-hidden="true"></span><span id="card-category-name">Loading</span></span>
+          <span id="card-counter" class="card-counter" aria-hidden="true">-- / --</span>
+        </div>
+        <h2 id="card-title" class="card-title">Finding your manners…</h2>
+        <p id="card-body" class="card-body">The etiquette cards are loading from the WebAssembly module.</p>
+        <div class="tip-box">
+          <span class="tip-label">Quick tip</span>
+          <p id="card-tip" class="tip-text"></p>
+        </div>
+        <div class="card-nav">
+          <button id="prev" class="btn btn-ghost" type="button" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Previous</span>
+          </button>
+          <span id="position" class="position" aria-live="polite"></span>
+          <button id="next" class="btn btn-ghost" type="button" disabled>
+            <span>Next</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="card-share">
+          <button id="share" class="btn btn-share" type="button" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span id="share-label">Share this card</span>
+          </button>
+          <span class="share-note">Sends the card text and a direct link to this card.</span>
+        </div>
+      </article>
+    </section>
+
+    <p class="keyboard-hint">Tip: use the <kbd>←</kbd> and <kbd>→</kbd> keys to move through a category.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p><span id="footer-stats">60 etiquette cards · 10 categories</span> · Built with <a href="https://github.com/anomalyco/blood" rel="noopener">Blood</a>, running in WebAssembly.</p>
+    <p><a href="https://github.com/pleabargain/etiquette-cards" rel="noopener">Source on GitHub</a></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">This app needs JavaScript to load the WebAssembly module.</p></noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
