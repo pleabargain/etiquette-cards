@@ -1,0 +1,6 @@
+Package {
+    name: "etiquette"
+    version: "0.1.0"
+    entry: "etiquette.main"
+    ffi: Ffi { symbols: ["card_count", "category_count", "catalog_len", "catalog_json", "pick_random", "next_card", "previous_card", "category_of"] }
+}
